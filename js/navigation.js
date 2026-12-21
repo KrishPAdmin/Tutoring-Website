@@ -88,7 +88,7 @@ const motionButton = document.querySelector('.motion-control');
 const circuit = document.querySelector('.circuit');
 function setMotionPaused(paused) {
   circuit.classList.toggle('paused', paused);
-  motionButton.textContent = paused ? 'Resume background' : 'Pause background';
+  motionButton.textContent = paused ? 'Resume animations' : 'Pause animations';
 }
 try {
   setMotionPaused(localStorage.getItem('background-paused') === 'true');
@@ -101,3 +101,18 @@ motionButton.addEventListener('click', () => {
     localStorage.setItem('background-paused', String(paused));
   } catch { /* Keep the preference for this page only. */ }
 });
+
+// Observe the title text itself so a subtitle never sits above the light.
+const headingObserver = new IntersectionObserver(entries => {
+  for (const entry of entries) {
+    entry.target.classList.toggle('in-view', entry.isIntersecting);
+  }
+}, {rootMargin: '-90px 0px 0px'});
+const headings = document.querySelectorAll(
+  'main h1, main h2:not(.heading-sec), main .heading-sec__main, ' +
+  'main h3:not(.profile h3, #githubRepoList h3), .notes__formula-label'
+);
+for (const heading of headings) {
+  heading.classList.add('title-signal');
+  headingObserver.observe(heading);
+}
