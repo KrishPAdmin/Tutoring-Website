@@ -10,7 +10,7 @@
   --bg: #000;
   --shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
   --radius: 10px;
-  --max: 120rem;
+  --content-width: 80%;
   --headerH: 9rem;
 
   --glassBg: rgba(12, 14, 16, 0.78);
@@ -92,7 +92,10 @@ a:focus-visible, button:focus-visible {
 }
 .skip-link:focus { left: 1.2rem; }
 
-.main-container { max-width: var(--max); margin: auto; width: 92%; }
+@media (max-width: 64em) {
+  :root { --content-width: 92% }
+}
+.main-container { margin: auto; width: var(--content-width) }
 .glass-panel {
   background: var(--glassBg);
   backdrop-filter: blur(10px);
@@ -103,7 +106,6 @@ a:focus-visible, button:focus-visible {
 }
 
 .footer__panel {
-  max-width: 112rem;
   margin: 0 auto;
   padding: clamp(2.4rem, 3vw, 5.2rem);
 }
@@ -172,7 +174,7 @@ a:focus-visible, button:focus-visible {
   object-fit: contain;
 }
 
-@media only screen and (max-width: 56.25em) { .site-socials { display: none; } }
+@media only screen and (max-width: 64em) { .site-socials { display: none; } }
 
 .about-link {
   color: var(--accent);
@@ -183,7 +185,6 @@ a:focus-visible, button:focus-visible {
 }
 
 #social { padding-bottom: 4rem }
-#social .footer__panel { max-width: 118rem }
 .footer-content {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -230,11 +231,8 @@ a:focus-visible, button:focus-visible {
   .footer-bottom { font-size: 1.25rem }
 }
 
-.header__link { padding-inline: clamp(.85rem, 1.05vw, 1.8rem) }
-.header__link[aria-current] { background: #20fd1414; box-shadow: inset 0 -2px var(--accent) }
 main.main-container {
   padding: calc(var(--headerH) + clamp(4rem, 5vw, 7rem)) 0 7rem;
-  max-width: 118rem;
   font-size: 1.65rem;
   line-height: 1.65;
 }
@@ -284,9 +282,6 @@ main details { border-top: 1px solid var(--glassBorder); margin-top: 1.8rem }
 main summary { cursor: pointer; padding-top: 1.6rem; font-weight: 750 }
 main summary::marker { color: var(--accent) }
 main details p { margin-top: 1rem }
-@media (max-width: 64em) {
-  .site-socials { display: none }
-}
 @media (max-width: 56.25em) {
   .columns { grid-template-columns: 1fr }
   main.main-container { font-size: 1.55rem }
@@ -294,10 +289,4 @@ main details p { margin-top: 1rem }
 @media (prefers-reduced-motion: reduce) {
   html:root { scroll-behavior: auto }
   *, *::before, *::after { transition: none !important }
-}
-.header__logo-sub, .header__link { white-space: nowrap }
-@media (min-width: 64.01em) and (max-width: 73em) {
-  .header__content { padding-inline: 2rem }
-  .header__link { font-size: 1.35rem; padding-inline: .95rem }
-  .header__logo-img-cont { width: 5.6rem; height: 5.6rem }
 }
