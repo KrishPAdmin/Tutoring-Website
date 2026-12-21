@@ -1,0 +1,39 @@
+.notes__formula, .year-card {
+  background: var(--glassBg);
+  border: 1px solid var(--glassBorder);
+  backdrop-filter: blur(10px);
+  border-radius: 1.8rem;
+  padding: clamp(1.6rem, 2.4vw, 3rem);
+}
+.notes__formula-label, .year-title { font-size: 2.3rem; font-weight: 800; letter-spacing: -.035em }
+.formula-links, .legend, .course__tags { display: flex; flex-wrap: wrap; gap: .8rem }
+.formula-links { margin-top: 1.4rem }
+.pill { color: var(--accent); border: 1px solid #20fd1440; padding: .85rem 1.2rem; background: #20fd140a; font-size: 1.4rem; border-radius: .9rem; font-weight: 700 }
+.pill:hover { background: #20fd141f }
+.filters { margin-top: 3rem; display: grid; align-items: end; gap: 1.4rem; grid-template-columns: 2fr 1fr auto }
+.filters label { font-size: 1.5rem; font-weight: 700 }
+.filters input, .filters select { display: block; margin-top: .6rem; height: 5rem; font-size: 1.6rem; font-weight: 500 }
+.filters button { height: 5rem }
+#results { color: white; font-weight: 700; margin: 1.4rem 0 }
+.years-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: start }
+.semester-title { color: var(--accent); font-size: 1.4rem; letter-spacing: .04em; text-transform: uppercase; font-weight: 750; margin: 2rem 0 .8rem }
+.course { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: .6rem; border-top: 1px solid var(--glassBorder); padding: 1.4rem 0; font-weight: 650; font-size: 1.55rem }
+.course__name { flex: 1 1 18rem }
+a.course:hover { color: var(--accent) }
+a.course .course__name::after { content: ' ↗'; color: var(--textSoft) }
+.tag, .missing { font-weight: 600; font-size: 1.25rem; display: inline-flex; align-items: center; gap: .6rem }
+.unavailable, .missing { color: #bbb }
+.dot { width: .8rem; height: .8rem; border-radius: 50%; background: #bbb }
+.tag--booster .dot { background: var(--accent) }
+.tag--neutral .dot { background: white }
+.tag--challenging .dot { background: #ffbf00 }
+.tag--hard .dot { background: #ff5555 }
+.tag--important .dot { background: #4db6ff }
+.legend { margin: 2rem 0; gap: 1rem 1.8rem }
+.credit, .legend { color: white; font-size: 1.5rem }
+.help p { margin-top: 1rem; max-width: 76rem }
+@media(max-width: 56.25em) {
+  .years-grid { grid-template-columns: 1fr }
+  .filters { grid-template-columns: 1fr auto }
+  .filters label:first-child { grid-column: 1 / -1 }
+}
