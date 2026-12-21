@@ -83,3 +83,21 @@ picker.addEventListener('click', event => {
 });
 
 updateRail();
+
+const motionButton = document.querySelector('.motion-control');
+const circuit = document.querySelector('.circuit');
+function setMotionPaused(paused) {
+  circuit.classList.toggle('paused', paused);
+  motionButton.textContent = paused ? 'Resume background' : 'Pause background';
+}
+try {
+  setMotionPaused(localStorage.getItem('background-paused') === 'true');
+} catch { /* Storage is optional. */ }
+motionButton.hidden = false;
+motionButton.addEventListener('click', () => {
+  const paused = !circuit.classList.contains('paused');
+  setMotionPaused(paused);
+  try {
+    localStorage.setItem('background-paused', String(paused));
+  } catch { /* Keep the preference for this page only. */ }
+});
